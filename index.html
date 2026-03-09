@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoStarterTips – Beginner's Guide to Cryptocurrency Trading</title>
+  <meta name="description" content="CryptoStarterTips is your ultimate beginner-friendly guide to cryptocurrency. Learn crypto basics, trading strategies, market insights, and find the best trading platforms." />
+  <meta name="keywords" content="crypto for beginners, cryptocurrency trading, bitcoin basics, blockchain explained, crypto trading strategies, best crypto exchange" />
+  <link rel="canonical" href="https://www.cryptostartertips.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CryptoStarterTips – Beginner's Guide to Cryptocurrency Trading" />
+  <meta property="og:description" content="Expert insights, tutorials, and real-time updates on crypto trading. Start your crypto journey with confidence." />
+  <meta property="og:url" content="https://www.cryptostartertips.com/" />
+  <meta property="og:site_name" content="CryptoStarterTips" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CryptoStarterTips – Beginner's Guide to Cryptocurrency Trading" />
+  <meta name="twitter:description" content="Expert insights, tutorials, and real-time updates on crypto trading." />
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "CryptoStarterTips",
+    "url": "https://www.cryptostartertips.com",
+    "description": "Beginner-friendly platform for cryptocurrency trading education, strategies, and market insights.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://www.cryptostartertips.com/?s={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080d14;
+      --surface: #0d1520;
+      --surface2: #111c2d;
+      --border: #1a2d45;
+      --accent: #00e5ff;
+      --accent2: #7b61ff;
+      --gold: #f5c842;
+      --text: #e8f0f8;
+      --muted: #7a9ab8;
+      --danger: #ff4757;
+      --green: #00c853;
+      --font-head: 'Syne', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-head);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Grid overlay ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,20,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5vw;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-text span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+      margin-left: auto;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 0 1rem;
+      height: 64px;
+      line-height: 64px;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    .nav-links a.active { border-bottom: 2px solid var(--accent); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 5vw 5rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(0,229,255,.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: .75rem;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      background: rgba(0,229,255,.05);
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .3; }
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 .highlight {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: .8rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .04em;
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #080d14;
+    }
+
+    .btn-primary:hover { background: #33eeff; transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem 5vw;
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .stat:not(:last-child) { border-right: 1px solid var(--border); }
+
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+
+    .stat-label {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: 2px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 5vw;
+    }
+
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--accent);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── CARDS GRID ─── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      transition: all .25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,229,255,.05), transparent);
+      opacity: 0;
+      transition: opacity .25s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,229,255,.1);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      font-size: 2rem;
+      display: block;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .04em;
+      margin-top: .5rem;
+    }
+
+    .card-link::after { content: '→'; }
+
+    /* ─── ABOUT STRIP ─── */
+    .about-strip {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: .95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    .feature-list li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .about-visual {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      font-family: var(--font-mono);
+      font-size: .8rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .about-visual .kw { color: var(--accent2); }
+    .about-visual .str { color: var(--gold); }
+    .about-visual .fn { color: var(--accent); }
+    .about-visual .cm { color: #3a5570; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 3rem 5vw;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: .8rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero > * { animation: fadeUp .6s ease both; }
+    .hero > *:nth-child(1) { animation-delay: .1s; }
+    .hero > *:nth-child(2) { animation-delay: .2s; }
+    .hero > *:nth-child(3) { animation-delay: .3s; }
+    .hero > *:nth-child(4) { animation-delay: .4s; }
+    .hero > *:nth-child(5) { animation-delay: .5s; }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="/" class="logo" aria-label="CryptoStarterTips Home">
+      <div class="logo-icon">🛡</div>
+      <span class="logo-text">Crypto<span>Starter</span>Tips</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+      <li><a href="crypto-basics.html">Crypto Basics</a></li>
+      <li><a href="trading-strategies.html">Trading Strategies</a></li>
+      <li><a href="market-insights.html">Market Insights</a></li>
+      <li><a href="trading-platforms.html">Trading Platforms</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<header class="hero" role="banner">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-badge" aria-label="Status: Free educational content">Free Educational Content</div>
+  <h1>Your <span class="highlight">Crypto Journey</span><br />Starts Here</h1>
+  <p class="hero-sub">CryptoStarterTips gives you expert insights, step-by-step tutorials, and real-time market updates — everything a beginner needs to trade cryptocurrency with confidence.</p>
+  <div class="hero-cta">
+    <a href="crypto-basics.html" class="btn btn-primary">Start Learning</a>
+    <a href="faq.html" class="btn btn-ghost">Read the FAQ</a>
+  </div>
+</header>
+
+<!-- ─── STATS ─── -->
+<div class="stats-bar" aria-label="Site statistics">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Core Topics</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">18</div>
+      <div class="stat-label">FAQ Answers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Beginner Friendly</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Free</div>
+      <div class="stat-label">Always</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── WHAT WE OFFER ─── -->
+<section aria-labelledby="offerings-title">
+  <div class="section-inner">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title" id="offerings-title">Everything You Need to Get Started</h2>
+    <p class="section-desc">Four focused topic areas built specifically for beginners entering the crypto world for the first time.</p>
+
+    <div class="cards-grid">
+      <a href="crypto-basics.html" class="card" aria-label="Learn Crypto Basics">
+        <span class="card-icon" aria-hidden="true">₿</span>
+        <h3 class="card-title">Crypto Basics</h3>
+        <p class="card-desc">Start your crypto journey with confidence. Easy-to-understand guides on Bitcoin, blockchain, and altcoins. Learn key concepts like wallets, transactions, and security essentials.</p>
+        <span class="card-link">Explore Basics</span>
+      </a>
+
+      <a href="trading-strategies.html" class="card" aria-label="Learn Trading Strategies">
+        <span class="card-icon" aria-hidden="true">📈</span>
+        <h3 class="card-title">Trading Strategies</h3>
+        <p class="card-desc">From day trading to long-term investments, discover proven methods to maximize profits and minimize risks. Actionable tips and techniques for every skill level.</p>
+        <span class="card-link">Learn Strategies</span>
+      </a>
+
+      <a href="market-insights.html" class="card" aria-label="Read Market Insights">
+        <span class="card-icon" aria-hidden="true">🔍</span>
+        <h3 class="card-title">Market Insights</h3>
+        <p class="card-desc">Stay informed with the latest crypto trends and data-driven analysis. Up-to-date information on price movements, trading volumes, and key market events.</p>
+        <span class="card-link">View Insights</span>
+      </a>
+
+      <a href="trading-platforms.html" class="card" aria-label="Explore Trading Platforms">
+        <span class="card-icon" aria-hidden="true">🖥️</span>
+        <h3 class="card-title">Trading Platforms</h3>
+        <p class="card-desc">Reviews and comparisons of top crypto exchanges, wallets, and trading tools. Find the most secure and efficient options for buying, selling, or holding crypto.</p>
+        <span class="card-link">Compare Platforms</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section class="about-strip" aria-labelledby="about-title">
+  <div class="about-inner">
+    <div class="about-text">
+      <p class="section-label">Who Are We?</p>
+      <h2 id="about-title">Simplifying Crypto for Everyone</h2>
+      <p>Welcome to CryptoStarterTips — your ultimate guide to navigating the world of cryptocurrency. Our platform provides expert insights, tutorials, and real-time updates to help you make informed decisions in the fast-paced crypto market.</p>
+      <ul class="feature-list" aria-label="Key features">
+        <li>Beginner-friendly guides on Bitcoin, Ethereum &amp; altcoins</li>
+        <li>Proven trading strategies with practical examples</li>
+        <li>Unbiased reviews of the top crypto exchanges</li>
+        <li>Security tips to keep your investments safe</li>
+        <li>No prior knowledge required — start from zero</li>
+      </ul>
+    </div>
+    <div class="about-visual" role="presentation" aria-hidden="true">
+<pre><span class="cm">// CryptoStarterTips mission</span>
+<span class="kw">const</span> <span class="fn">ourMission</span> = {
+  audience: <span class="str">"beginners"</span>,
+  goal: <span class="str">"financial literacy"</span>,
+  approach: <span class="str">"plain English"</span>,
+  topics: [
+    <span class="str">"crypto-basics"</span>,
+    <span class="str">"trading-strategies"</span>,
+    <span class="str">"market-insights"</span>,
+    <span class="str">"trading-platforms"</span>,
+  ],
+  cost: <span class="str">"always free"</span>,
+};
+
+<span class="cm">// Start your journey</span>
+<span class="fn">startLearning</span>(ourMission);</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-copy">© 2025 CryptoStarterTips. All rights reserved.</p>
+    <ul class="footer-links" role="list">
+      <li><a href="privacy-policy.html">Privacy Policy</a></li>
+      <li><a href="terms-of-use.html">Terms of Use</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

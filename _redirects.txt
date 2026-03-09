@@ -1,0 +1,15 @@
+/crypto-basics/crypto-trading-101          /crypto-trading-101.html                       301
+/how-to-choose-the-right-crypto-exchange   /how-to-choose-the-right-crypto-exchange.html   301
+/managing-risks-in-crypto-trading          /managing-risks-in-crypto-trading.html          301
+/analyzing-the-crypto-market               /analyzing-the-crypto-market.html               301
+/top-5-crypto-trading-strategies           /top-5-crypto-trading-strategies.html           301
+/day-trading-vs-swing-trading              /day-trading-vs-swing-trading.html              301
+/how-to-use-stop-loss                      /how-to-use-stop-loss.html                      301
+/the-role-of-technical-analysis-in-crypto  /the-role-of-technical-analysis-in-crypto.html  301
+/crypto-basics                             /crypto-basics.html                             301
+/trading-strategies                        /trading-strategies.html                        301
+/market-insights                           /market-insights.html                           301
+/trading-platforms                         /trading-platforms.html                         301
+/faq                                       /faq.html                                       301
+/privacy-policy                            /privacy-policy.html                            301
+/terms-of-use                              /terms-of-use.html                              301
